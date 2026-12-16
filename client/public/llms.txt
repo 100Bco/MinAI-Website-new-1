@@ -6,6 +6,8 @@ MinAI is a SaaS platform that replaces fragmented software tools (CRM, email, SM
 
 For detailed content about all pages, products, industries and pricing, see: https://minai.biz/llms-full.txt
 
+Every page is also available as plain Markdown with the same content: add `.md` to the URL (for example https://minai.biz/pricing.md, and https://minai.biz/index.md for the homepage), or request any page with the header `Accept: text/markdown`.
+
 ## Website
 
 - Homepage: https://minai.biz

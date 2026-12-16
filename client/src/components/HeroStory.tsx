@@ -338,6 +338,7 @@ export function HeroStory({ background, copy }: { background: ReactNode; copy: R
 
             {/* phone content */}
             <div
+              data-agent-skip=""
               className="absolute left-1/2 top-1/2 flex w-[300px] flex-col"
               style={{
                 height: "var(--h)",
@@ -364,6 +365,7 @@ export function HeroStory({ background, copy }: { background: ReactNode; copy: R
           navbar while you swipe: dashboard -> phone with the conversation -> video. */}
       <div
         ref={mobileTrack}
+        data-agent-skip=""
         className="relative lg:hidden"
         style={
           {
