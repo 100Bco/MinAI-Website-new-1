@@ -7,7 +7,7 @@ const root = path.resolve(import.meta.dirname, "..");
 const outDir = path.join(root, "dist/public");
 const ssrEntry = path.join(root, "dist/ssr/entry-server.js");
 
-const { render, pages, notFoundMeta, headTags } = await import(pathToFileURL(ssrEntry).href);
+const { render, pages, notFoundMeta, headTags, answers, ANSWER_CATEGORIES } = await import(pathToFileURL(ssrEntry).href);
 const template = fs.readFileSync(path.join(outDir, "index.html"), "utf8");
 
 if (!template.includes("<!--app-head-->") || !template.includes("<!--app-html-->")) {
@@ -96,5 +96,24 @@ const sitemap = [
   "",
 ].join("\n");
 fs.writeFileSync(path.join(outDir, "sitemap.xml"), sitemap);
+
+// llms.txt: append the answer library so AI agents can find every answer from one file.
+const llmsPath = path.join(outDir, "llms.txt");
+const answerLines = [
+  "",
+  "## Answers",
+  "",
+  "Direct answers to common questions about MinAI. Each page is also available as Markdown (add .md).",
+  "Index: https://minai.biz/answers",
+  "",
+];
+for (const category of ANSWER_CATEGORIES) {
+  const items = answers.filter((a) => a.category === category);
+  if (!items.length) continue;
+  answerLines.push(`### ${category}`, "");
+  for (const a of items) answerLines.push(`- [${a.question}](https://minai.biz/answers/${a.slug}): ${a.answer}`);
+  answerLines.push("");
+}
+fs.writeFileSync(llmsPath, fs.readFileSync(llmsPath, "utf8").trimEnd() + "\n" + answerLines.join("\n"));
 
 console.log(`Prerendered ${pages.length} pages (+ Markdown copies), 404.html and sitemap.xml`);

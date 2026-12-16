@@ -22,6 +22,7 @@ Every page is also available as plain Markdown with the same content: add `.md` 
 - Contact / Book a Demo: https://minai.biz/contact
 - Privacy & Cookie Policy: https://minai.biz/privacy
 - Terms of Use & Disclaimer: https://minai.biz/terms
+- Answers (direct answers to common questions): https://minai.biz/answers
 - Sitemap: https://minai.biz/sitemap
 
 ## Products

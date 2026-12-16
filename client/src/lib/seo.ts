@@ -1,6 +1,7 @@
 import { products } from "./data";
 import { industriesData } from "./industries";
 import { homeFaqs, pricingFaqs, type FAQ } from "./faqs";
+import { answers } from "./answers";
 
 export const SITE = {
   url: "https://minai.biz",
@@ -23,7 +24,7 @@ export interface PageMeta {
   description: string;
   image: string;
   imageAlt: string;
-  group: "Main" | "Products" | "Industries" | "Legal";
+  group: "Main" | "Products" | "Industries" | "Answers" | "Legal";
   breadcrumbs: Crumb[];
   schema: Record<string, unknown>[];
   changefreq: "weekly" | "monthly" | "yearly";
@@ -258,6 +259,40 @@ export const pages: PageMeta[] = [
     changefreq: "monthly",
     priority: 0.6,
   },
+  {
+    path: "/answers",
+    title: "MinAI Answers | Questions About MinAI, Answered",
+    description:
+      "Direct answers about MinAI: what it does, setup time, missed call text back, reviews, pricing, contracts and which industries it fits.",
+    image: SITE.defaultImage,
+    imageAlt: "MinAI Answers",
+    group: "Answers",
+    breadcrumbs: [HOME, { name: "Answers", path: "/answers" }],
+    schema: [
+      faqSchema(answers.map((a) => ({ question: a.question, answer: a.answer }))),
+    ],
+    changefreq: "weekly",
+    priority: 0.8,
+  },
+  ...answers.map<PageMeta>((a) => ({
+    path: `/answers/${a.slug}`,
+    title: `${a.question} | MinAI`,
+    description: a.answer.length > 160 ? `${a.answer.slice(0, 157).replace(/\s+\S*$/, "")}...` : a.answer,
+    image: SITE.defaultImage,
+    imageAlt: "MinAI Answers",
+    group: "Answers",
+    breadcrumbs: [HOME, { name: "Answers", path: "/answers" }, { name: a.question, path: `/answers/${a.slug}` }],
+    schema: [
+      {
+        ...faqSchema([{ question: a.question, answer: [a.answer, ...(a.details ?? [])].join(" ") }]),
+        datePublished: a.published,
+        dateModified: a.updated ?? a.published,
+        publisher: { "@id": ORG_ID },
+      },
+    ],
+    changefreq: "monthly",
+    priority: 0.6,
+  })),
   {
     path: "/privacy",
     title: "Privacy & Cookie Policy | MinAI",

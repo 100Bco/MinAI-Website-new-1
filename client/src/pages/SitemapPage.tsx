@@ -2,7 +2,7 @@ import React from "react";
 import { Link } from "wouter";
 import { pages, type PageMeta } from "@/lib/seo";
 
-const GROUPS: PageMeta["group"][] = ["Main", "Products", "Industries", "Legal"];
+const GROUPS: PageMeta["group"][] = ["Main", "Products", "Industries", "Answers", "Legal"];
 
 const label = (page: PageMeta) => page.breadcrumbs[page.breadcrumbs.length - 1]?.name ?? page.title;
 

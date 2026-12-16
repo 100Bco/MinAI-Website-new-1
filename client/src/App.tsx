@@ -22,6 +22,8 @@ import Contact from "@/pages/Contact";
 import Privacy from "@/pages/Privacy";
 import Terms from "@/pages/Terms";
 import SitemapPage from "@/pages/SitemapPage";
+import Answers from "@/pages/Answers";
+import AnswerDetail from "@/pages/AnswerDetail";
 
 function Router() {
   return (
@@ -39,6 +41,8 @@ function Router() {
         <Route path="/privacy" component={Privacy} />
         <Route path="/terms" component={Terms} />
         <Route path="/sitemap" component={SitemapPage} />
+        <Route path="/answers" component={Answers} />
+        <Route path="/answers/:slug" component={AnswerDetail} />
         <Route component={NotFound} />
       </Switch>
     </PageLayout>

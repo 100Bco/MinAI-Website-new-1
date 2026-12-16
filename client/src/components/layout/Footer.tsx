@@ -27,6 +27,7 @@ export function Footer() {
               <li><Link href="/products" className={linkClass}>Products</Link></li>
               <li><Link href="/pricing" className={linkClass}>Pricing</Link></li>
               <li><Link href="/industries" className={linkClass}>Industries</Link></li>
+              <li><Link href="/answers" className={linkClass}>Answers</Link></li>
             </ul>
           </div>
 
