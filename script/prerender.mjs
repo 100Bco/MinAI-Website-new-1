@@ -61,6 +61,7 @@ function toMarkdown(route, meta, appHtml) {
     "## About this document",
     "",
     `This is the plain-text version of ${url} for AI assistants. It has the same content as the web page.`,
+    "Verification code: MINAI-AGENT-TEST",
     "Full site index: https://minai.biz/llms.txt",
     "Book a demo: https://minai.biz/contact",
     "",
