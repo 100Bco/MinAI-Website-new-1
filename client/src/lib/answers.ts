@@ -320,6 +320,59 @@ export const answers: Answer[] = [
     links: [{ label: "MinAI for Personal Injury Law Firms", href: "/industries/personal-injury-law-firms" }],
     published: D,
   },
+
+  // Added 2026-12-18
+  {
+    slug: "what-happens-on-a-minai-demo",
+    question: "What happens on a MinAI demo call?",
+    answer:
+      "A MinAI demo takes about 20 minutes. There are no slides: the team shows you the actual system, walks through the real numbers and answers your questions.",
+    details: [
+      "If you go ahead, MinAI builds your system in about 7 days, then hands it over with a walkthrough of the features you will use every day.",
+    ],
+    category: "Getting started",
+    links: [DEMO],
+    published: "2026-12-18",
+  },
+  {
+    slug: "can-minai-import-my-existing-contacts",
+    question: "Can MinAI import my existing customer and lead list?",
+    answer:
+      "Yes. During setup the MinAI team imports your existing contacts for you, so your past leads and customers are ready for follow-up, review requests and campaigns from day one.",
+    category: "Getting started",
+    links: [
+      { label: "Marketing Campaigns", href: "/products/one-click-marketing" },
+      DEMO,
+    ],
+    published: "2026-12-18",
+  },
+  {
+    slug: "can-minai-assign-leads-to-sales-agents",
+    question: "Can MinAI assign new leads to my sales agents automatically?",
+    answer:
+      "Yes. MinAI can assign incoming leads to your agents round-robin, so leads are shared fairly and every inquiry gets an instant first response while the agent is notified.",
+    category: "Leads & follow-up",
+    links: [{ label: "MinAI for Agencies & Brokerages", href: "/industries/agencies-brokerages" }],
+    published: "2026-12-18",
+  },
+  {
+    slug: "can-minai-show-which-marketing-brings-in-leads",
+    question: "Can MinAI show which marketing brings in my leads and calls?",
+    answer:
+      "Yes. MinAI's business phone tracks the source of each call, and its ROI reporting shows which marketing channels bring in leads, so you know where your best customers come from.",
+    category: "Website, SEO & phone",
+    links: [{ label: "Business Phone", href: "/products/business-phone" }],
+    published: "2026-12-18",
+  },
+  {
+    slug: "can-minai-post-to-social-media-automatically",
+    question: "Can MinAI post to my social media automatically?",
+    answer:
+      "Yes. MinAI includes social media auto-posting, and the Growth Machine plan adds an AI content planner to help you plan what to post.",
+    category: "Website, SEO & phone",
+    links: [{ label: "Pricing and plans", href: "/pricing" }],
+    published: "2026-12-18",
+  },
 ];
 
 export const getAnswer = (slug: string) => answers.find((a) => a.slug === slug);
