@@ -36,7 +36,7 @@ const AI_AGENTS: [RegExp, string][] = [
  * so the decoy is not stored long-term. Humans and Googlebot are unaffected.
  * Set to false to end the test.
  */
-const DECOY_TEST = true;
+const DECOY_TEST = false;
 const LIVE_FETCH_AGENTS = new Set(["ChatGPT-User", "Claude-User", "Perplexity-User", "MistralAI-User"]);
 
 export const config = {
