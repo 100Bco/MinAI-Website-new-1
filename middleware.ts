@@ -28,17 +28,6 @@ const AI_AGENTS: [RegExp, string][] = [
   [/Grok|xAI/i, "Grok"],
 ];
 
-/**
- * TEMPORARY TEST (started 2026-12-18): AI assistants fetching a page live for a user's
- * question get a decoy page (public/agent-test.md) instead of the real Markdown copy, so we
- * can tell from their answer which version they read. Crawlers that build search indexes or
- * training data (GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, ...) still get the real copy,
- * so the decoy is not stored long-term. Humans and Googlebot are unaffected.
- * Set to false to end the test.
- */
-const DECOY_TEST = false;
-const LIVE_FETCH_AGENTS = new Set(["ChatGPT-User", "Claude-User", "Perplexity-User", "MistralAI-User"]);
-
 export const config = {
   // Page routes only: skip API, static assets and any path with a file extension.
   matcher: ["/", "/((?!api/|assets/|media/|og/|.*\\.).*)"],
@@ -55,11 +44,10 @@ export default function middleware(request: Request) {
 
   const url = new URL(request.url);
   const route = url.pathname.replace(/\/+$/, "") || "/";
-  const decoy = DECOY_TEST && !!agent && LIVE_FETCH_AGENTS.has(agent);
-  url.pathname = decoy ? "/agent-test.md" : route === "/" ? "/index.md" : `${route}.md`;
+  url.pathname = route === "/" ? "/index.md" : `${route}.md`;
 
   // Shows up in Vercel runtime logs: which agent read which page.
-  console.log(JSON.stringify({ event: "agent_visit", agent: agent ?? "accept:text/markdown", path: route, decoy }));
+  console.log(JSON.stringify({ event: "agent_visit", agent: agent ?? "accept:text/markdown", path: route }));
 
   return rewrite(url, {
     headers: {
