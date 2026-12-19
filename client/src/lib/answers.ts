@@ -373,6 +373,47 @@ export const answers: Answer[] = [
     links: [{ label: "Pricing and plans", href: "/pricing" }],
     published: "2026-12-18",
   },
+
+  // Added 2026-12-19
+  {
+    slug: "can-customers-text-me-from-my-website",
+    question: "Can website visitors text my business directly from my website?",
+    answer:
+      "Yes. MinAI's chat widget turns a website visit into a text conversation: the visitor types a message and it continues by SMS with your phone, so there is no email back-and-forth for quotes.",
+    category: "Website, SEO & phone",
+    links: [{ label: "Talking Website", href: "/products/functional-website" }],
+    published: "2026-12-19",
+  },
+  {
+    slug: "does-minai-show-reviews-on-my-website",
+    question: "Does a MinAI website show my customer reviews?",
+    answer:
+      "Yes. MinAI websites display your top reviews on every page, so visitors see proof from real customers wherever they land.",
+    category: "Website, SEO & phone",
+    links: [
+      { label: "Talking Website", href: "/products/functional-website" },
+      { label: "5-Star Magic Review Funnel", href: "/products/magic-review-funnel" },
+    ],
+    published: "2026-12-19",
+  },
+  {
+    slug: "is-a-minai-website-mobile-friendly",
+    question: "Is a MinAI website mobile friendly?",
+    answer:
+      "Yes. MinAI websites are built for phones first, with fast load times and clear call and text buttons, because most customers search for local businesses on mobile.",
+    category: "Website, SEO & phone",
+    links: [{ label: "Talking Website", href: "/products/functional-website" }],
+    published: "2026-12-19",
+  },
+  {
+    slug: "can-i-use-a-business-number-on-my-personal-phone",
+    question: "Can I use a separate business number on my personal cell phone?",
+    answer:
+      "Yes. MinAI's business phone gives you a dedicated business number on the same device, so business and personal calls stay separate and you get a notification for every business call.",
+    category: "Website, SEO & phone",
+    links: [{ label: "Business Phone", href: "/products/business-phone" }],
+    published: "2026-12-19",
+  },
 ];
 
 export const getAnswer = (slug: string) => answers.find((a) => a.slug === slug);
