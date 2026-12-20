@@ -414,6 +414,26 @@ export const answers: Answer[] = [
     links: [{ label: "Business Phone", href: "/products/business-phone" }],
     published: "2026-12-19",
   },
+
+  // Added 2026-12-20
+  {
+    slug: "does-minai-do-link-building",
+    question: "Does MinAI do off-site SEO and link building?",
+    answer:
+      "Yes. MinAI's local SEO includes off-site work: managing your Google Business Profile listing and building inbound links, alongside on-site and technical SEO.",
+    category: "Website, SEO & phone",
+    links: [{ label: "Local SEO", href: "/products/local-seo" }],
+    published: "2026-12-20",
+  },
+  {
+    slug: "does-minai-check-website-speed-and-security",
+    question: "Does MinAI check my website's speed and security?",
+    answer:
+      "Yes. As part of technical SEO, MinAI keeps checking your site's load speed, security and SSL certificate, and how well it works on phones.",
+    category: "Website, SEO & phone",
+    links: [{ label: "Local SEO", href: "/products/local-seo" }],
+    published: "2026-12-20",
+  },
 ];
 
 export const getAnswer = (slug: string) => answers.find((a) => a.slug === slug);
